@@ -1,16 +1,24 @@
 [project]
 name = "fastapitest"
 version = "0.1.0"
-description = "FastApi Crud Project"
-readme = "README.md"
+authors = [
+    { name = "Shkaf4i3", email = "fleximes@protonmail.com" }
+]
 requires-python = ">=3.13"
 dependencies = [
-    "asyncpg>=0.31.0",
-    "bcrypt>=5.0.0",
-    "email-validator>=2.3.0",
-    "fastapi[all]>=0.141.1",
-    "pyjwt>=2.13.0",
-    "pytest>=9.1.1",
-    "pytest-asyncio>=1.4.0",
-    "sqlalchemy>=2.0.51",
+    "asyncpg>=0.32.0",
+    "bcrypt>=5.1.0",
+    "email-validator>=2.4.0",
+    "fastapi[all]>=0.168.4",
+    "pyjwt>=2.15.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "sqlalchemy[asyncio]>=2.1.10",
 ]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "module"
+
+[tool.uv]
+package = false

@@ -1,4 +1,5 @@
 from datetime import datetime, timezone, timedelta
+from typing import Dict
 
 from jwt import encode
 
@@ -26,7 +27,7 @@ class AuthService:
         return exists_admin
 
 
-    def create_access_token(self, data: dict) -> str:
+    def create_access_token(self, data: Dict[str, str]) -> str:
         copy_dict = data.copy()
         expires = datetime.now(tz=timezone.utc) + timedelta(seconds=3600)
         copy_dict.update({"exp": expires})

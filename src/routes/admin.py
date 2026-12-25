@@ -10,7 +10,11 @@ from ..service import AuthService
 router = APIRouter(prefix="/admin/auth", tags=["Admins Router"])
 
 
-@router.post(path="/token", summary="Get access token", description="Get access token")
+@router.post(
+    path="/token",
+    summary="Get access token",
+    description="Get access token",
+)
 async def auth_user(
     response: Response,
     form_data: Annotated[OAuth2PasswordRequestForm, Depends()],

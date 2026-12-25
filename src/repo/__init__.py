@@ -3,4 +3,9 @@ from .user import UserRepo
 from .admin import AdminRepo
 
 
-__all__ = ("UnitOfWork", "UserRepo", "transactional", "AdminRepo")
+__all__ = (
+    "UnitOfWork",
+    "UserRepo",
+    "transactional",
+    "AdminRepo",
+)

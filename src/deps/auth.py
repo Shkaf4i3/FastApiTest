@@ -25,7 +25,7 @@ cookie_scheme = APIKeyCookie(name="access_token", auto_error=False)
 
 async def get_user_token(
     token: Annotated[str, Depends(cookie_scheme)],
-):
+) -> str:
     if token is None:
         raise credentials_exception
     return token
@@ -41,7 +41,7 @@ async def get_current_user(
             key=settings.jwt_key,
             algorithms=[settings.jwt_algorithm],
         )
-        login: str | None = payload.get("sub")
+        login: str | None = payload.get("sub", None)
         if not login:
             raise credentials_exception
         token_data = TokenData(login=login)

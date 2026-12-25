@@ -12,9 +12,9 @@ router = APIRouter(prefix="/users", tags=["Users Router"])
 
 
 @router.post(
-    path="/create_user/",
+    path="/create",
     summary="Create User",
-    description="Create new User with transmitted dto model",
+    description="Create new User. Available for authenticated administrators",
 )
 async def create_user(
     dto: UserCreateDto,
@@ -30,9 +30,9 @@ async def create_user(
 
 
 @router.get(
-    path="/get_user/{email}",
+    path="/get/{email}",
     summary="Get User",
-    description="Get User from db by email",
+    description="Get User by email. Available for authenticated administrators",
 )
 async def get_user_by_email(
     email: str,
@@ -48,15 +48,15 @@ async def get_user_by_email(
 
 
 @router.delete(
-    path="/delete_user/{email}",
+    path="/delete/{email}",
     summary="Delete User",
-    description="Delete User from db by email",
+    description="Delete User by email. Available for authenticated administrators",
 )
 async def delete_user_by_email(
     email: str,
     _: Annotated[Admin, Depends(auth.get_current_user)],
     user_service: Annotated[UserService, Depends(services.get_user_service)],
-) -> str | Dict[str, str]:
+) -> Dict[str, str]:
     try:
         return await user_service.delete_user_by_email(email=email)
     except KeyError as e:
@@ -66,9 +66,9 @@ async def delete_user_by_email(
 
 
 @router.get(
-    path="/get_list_users/",
+    path="/list",
     summary="Get Users",
-    description="Get list Users from db",
+    description="Get list Users. Available for authenticated administrators",
     response_model=list[UserDto],
 )
 async def get_list_users(
@@ -82,9 +82,9 @@ async def get_list_users(
 
 
 @router.patch(
-    path="/update_status_user",
+    path="/update",
     summary="Update User",
-    description="Update User by status",
+    description="Update User status. Available for authenticated administrators",
 )
 async def update_status_user(
     status_user: UserStatus,
@@ -93,7 +93,7 @@ async def update_status_user(
     user_service: Annotated[UserService, Depends(services.get_user_service)],
 ) -> UserDto:
     try:
-        return await user_service.update_user(status=status_user, email=email)
+        return await user_service.update_status_user(status=status_user, email=email)
     except KeyError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
     except ValueError as e:

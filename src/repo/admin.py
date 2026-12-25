@@ -20,9 +20,3 @@ class AdminRepo:
         stmt = select(Admin).where(Admin.login == login)
         result = await self.session.execute(statement=stmt)
         return result.scalar()
-
-
-    async def get_admin_by_password(self, password: str) -> Admin | None:
-        stmt = select(Admin).where(Admin.password == password)
-        result = await self.session.execute(statement=stmt)
-        return result.scalar()

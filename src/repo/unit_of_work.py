@@ -1,6 +1,14 @@
 from contextlib import asynccontextmanager
 from functools import wraps
-from typing import TypeVar, Callable, Awaitable, ParamSpec, Concatenate, Protocol
+from typing import (
+    AsyncGenerator,
+    TypeVar,
+    Callable,
+    Awaitable,
+    ParamSpec,
+    Concatenate,
+    Protocol,
+)
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,7 +24,7 @@ class UnitOfWork:
 
 
     @asynccontextmanager
-    async def transaction(self):
+    async def transaction(self) -> AsyncGenerator[None, None]:
         try:
             yield self.session
             await self.session.commit()

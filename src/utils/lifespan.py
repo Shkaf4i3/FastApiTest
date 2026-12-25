@@ -3,9 +3,9 @@ from typing import AsyncGenerator
 
 from fastapi import FastAPI
 
-from ..model import Base, Admin
-from ..service import PasswordService
-from ..repo import AdminRepo
+from ..model import Base
+from ..service import PasswordService, AdminService
+from ..repo import AdminRepo, UnitOfWork
 from ..core import db_manage, settings
 
 
@@ -14,16 +14,16 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
     async with db_manage.session_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     async with db_manage.session_factory.begin() as session:
+        unit_of_work = UnitOfWork(session=session)
         admin_repo = AdminRepo(session=session)
-        exists_user = await admin_repo.get_admin_by_login(login=settings.admin_login)
-        if not exists_user:
-            password_service = PasswordService()
-            hashed_password = password_service.get_password_hash(
-                password=settings.admin_password.encode(),
-            )
-            new_admin = Admin(login=settings.admin_login, password=hashed_password)
-            session.add(instance=new_admin)
-            await session.flush()
-            await session.refresh(instance=new_admin)
-            await session.commit()
+        password_service = PasswordService()
+        admin_service = AdminService(
+            admin_repo=admin_repo,
+            unit_of_work=unit_of_work,
+            password_service=password_service,
+        )
+        await admin_service.create_admin(
+            login=settings.admin_login,
+            password=settings.admin_password,
+        )
     yield
